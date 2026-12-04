@@ -1,0 +1,12 @@
+langgraph
+langchain
+langchain-groq
+streamlit
+ddgs
+requests
+beautifulsoup4
+pymupdf
+psutil
+pydantic
+python-dotenv
+pytest
