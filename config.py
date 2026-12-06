@@ -1,0 +1,15 @@
+from pathlib import Path
+
+#   Groq Settings:
+GROQ_MODEL = "openai/gpt-oss-20b"
+MAX_RETRIES = 3
+REQUEST_TIMEOUT = 30
+
+BASE_DIR = Path(__file__).parent
+WORKSPACE_DIR = BASE_DIR / "workspace"
+CODE_DIR = WORKSPACE_DIR/"generated_code"
+DOCS_DIR = WORKSPACE_DIR/"documents"
+
+DB_PATH = BASE_DIR/"jarvis.db"
+
+CODE_TIMEOUT = 10
