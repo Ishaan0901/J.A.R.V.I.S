@@ -69,6 +69,8 @@ def get_system_info():
     }
 
 
+SYSTEM_TOOLS = [get_cpu_usage,get_disk_usage,get_ram_usage,get_system_info]
+
 
 #               Testing if all the tools are working...
 
