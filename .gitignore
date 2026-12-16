@@ -14,8 +14,13 @@ venv/
 # Generated workspace files
 workspace/generated_code/*
 workspace/documents/*
+workspace/outputs/*
+!workspace/**/.gitkeep
+
 
 # IDE / OS
 .vscode/
 .idea/
 .DS_Store
+
+store/
