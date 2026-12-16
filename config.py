@@ -9,7 +9,10 @@ BASE_DIR = Path(__file__).parent
 WORKSPACE_DIR = BASE_DIR / "workspace"
 CODE_DIR = WORKSPACE_DIR/"generated_code"
 DOCS_DIR = WORKSPACE_DIR/"documents"
+OUTPUT_DIR = WORKSPACE_DIR/"outputs"
 
 DB_PATH = BASE_DIR/"jarvis.db"
 
 CODE_TIMEOUT = 10
+
+APPROVED_FOLDERS= [DOCS_DIR, CODE_DIR, OUTPUT_DIR]
