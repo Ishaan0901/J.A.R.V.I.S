@@ -2,7 +2,7 @@ from langchain_core.messages import SystemMessage
 from graph.state import AgentState
 from utils.llm import llm
 
-AGENT_NAMES = ["system", "communication","file"]
+AGENT_NAMES = ["system", "communication","file","research"]
 
 def supervisor_node(state:AgentState):
     messages=state['messages']
@@ -15,9 +15,12 @@ def supervisor_node(state:AgentState):
     Agents:
     - system: laptop CPU, RAM, disk, battery and OS info
     - communication: writing or improving emails and messages, grammar, summarizing text the user gives
-    - file: listing folders and finding files by name or extension in the documents, code and outputs folders
+    - file: listing folders and finding files by name or extension inside the laptop's documents, code and outputs folders only
+    - research: finding information on the internet (facts, news, weather, "what is X", "who is Y")
 
-    Reply with exactly one name from this list: system, communication, file
+    Rule: file is only for files on this laptop. Anything that needs the internet goes to research.
+
+    Reply with exactly one name from this list: system, communication, file, research
     No explanation, no punctuation, no extra words.
 
     Examples:
@@ -27,6 +30,9 @@ def supervisor_node(state:AgentState):
     Ye paragraph chhota kar de -> communication
     documents me kya files hain? -> file
     pdf files dhundh de -> file
+    LangGraph kya hai? -> research
+    Aaj mausam kaisa hai? -> research
+    internet pe doctor doom ke baare me dhundh -> research
 
     If unsure, reply: communication
 ''')
@@ -45,8 +51,6 @@ def supervisor_node(state:AgentState):
 
 if __name__ == "__main__":
     result = supervisor_node({"messages": [
-        ("user", "disk space kitna hai"),
-        ("assistant", "C: pe 7 GB free hai"),
-        ("user", "what about d drive"),
+        ("user", "aaj mausam kaisa hai"),
     ]})
     print(result["next_agent"])
