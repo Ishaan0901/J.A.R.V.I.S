@@ -2,6 +2,7 @@ from pathlib import Path
 
 #   Groq Settings:
 GROQ_MODEL = "openai/gpt-oss-20b"
+GROQ_FALLBACK_MODELS = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"]
 MAX_RETRIES = 3
 REQUEST_TIMEOUT = 30
 
