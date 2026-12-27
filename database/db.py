@@ -64,6 +64,7 @@ def add_note(title, content):
 
 def get_notes():
     conn = get_connection()
+    conn.row_factory = sqlite3.Row
     rows = conn.execute(
         "SELECT id, title, content, created_at FROM notes ORDER BY id DESC"
     ).fetchall()
@@ -83,6 +84,7 @@ def add_task(description, due_time=None):
 
 def get_tasks(status="pending"):
     conn = get_connection()
+    conn.row_factory = sqlite3.Row
     rows = conn.execute(
         "SELECT id, description, due_time, status FROM tasks WHERE status = ? ORDER BY id",
         (status,),
