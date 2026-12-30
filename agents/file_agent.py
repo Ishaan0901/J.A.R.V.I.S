@@ -4,7 +4,7 @@ from langchain_core.messages import SystemMessage
 from graph.state import AgentState
 from tools.file_tools import FILE_TOOLS
 from utils.llm import llm
-from config import DOCS_DIR, CODE_DIR, OUTPUT_DIR
+from config import DOCS_DIR, CODE_DIR, OUTPUT_DIR, MULTI_TASK_RULE
 
 
 llm_with_file_tools=llm.bind_tools(FILE_TOOLS)
@@ -26,12 +26,11 @@ def llm_node(state:AgentState):
     - Always call the tools. Never guess file names.
     - If the user names a folder like "documents", use the matching path above.
     - If a tool returns an error, say so plainly. Do not invent results.
-    - If the request is outside file listing or searching, say it is outside your scope.
 
     Language: reply in the user's language AND script. Roman Hinglish input gets Roman Hinglish output.
     Example: user "documents me kya files hain?" -> call list_files with the documents path, then "Documents me 3 files hain: ..."
     Style: short and clear.
-    ''')
+    ''' + MULTI_TASK_RULE)
 
     response=llm_with_file_tools.invoke( [prompt] + messages)
 

@@ -4,6 +4,7 @@ from langgraph.prebuilt import ToolNode, tools_condition
 from langchain_core.messages import SystemMessage
 from graph.state import AgentState
 from utils.llm import llm
+from config import MULTI_TASK_RULE
 
 
 llm_with_productivity_tools=llm.bind_tools(NOTES_TOOLS)
@@ -27,7 +28,7 @@ def llm_node(state:AgentState):
     "mere pending tasks dikhao" -> list_tasks
     "report wala task ho gaya" -> list_tasks, then finish_task
     "note kar lo: wifi router restart karna" -> save_note
-    """
+    """ + MULTI_TASK_RULE
     )
 
 

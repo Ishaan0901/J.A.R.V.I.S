@@ -2,6 +2,7 @@ from langgraph.graph import StateGraph,START,END
 from langchain_core.messages import SystemMessage
 from graph.state import AgentState
 from utils.llm import llm
+from config import MULTI_TASK_RULE
 
 def llm_node(state:AgentState):
     messages=state['messages']
@@ -24,7 +25,7 @@ def llm_node(state:AgentState):
     user "hi" -> you "Hi! Kya help chahiye?"
     user "kaisa hai" -> you "Main badhiya! Aap batao?"
     user "ek email likh de" -> you "Kis ko bhejna hai aur kis baare me?"
-"""
+""" + MULTI_TASK_RULE
 )
 
     response=llm.invoke([prompt] + messages)

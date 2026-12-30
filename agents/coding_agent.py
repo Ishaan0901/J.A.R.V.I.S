@@ -4,6 +4,7 @@ from langchain_core.messages import SystemMessage
 from graph.state import AgentState
 from tools.coding_tools import CODE_TOOLS
 from utils.llm import llm
+from config import MULTI_TASK_RULE
 
 llm_with_coding_tools=llm.bind_tools(CODE_TOOLS)
 tools=ToolNode(CODE_TOOLS)
@@ -26,7 +27,7 @@ def llm_node(state:AgentState):
 
     User: isko fact.py me save karo
     Action: call save_code(file_name="fact.py", code=<the code from the chat>).
-    """)
+    """ + MULTI_TASK_RULE)
 
 
     response=llm_with_coding_tools.invoke([prompt]+ messages)
