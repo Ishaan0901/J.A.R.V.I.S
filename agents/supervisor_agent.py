@@ -35,6 +35,8 @@ def supervisor_node(state:AgentState):
     - productivity: notes, tasks, reminders, to-do
     - Questions about JARVIS itself go to communication.
     - finish: the request is already answered
+    - file: ONLY list or search files (cannot create or save)
+    - coding: write, explain, fix code, and SAVE code to a file
 
 
     Reply with only one word from {AGENT_NAMES}
@@ -56,6 +58,8 @@ def supervisor_node(state:AgentState):
     "kal 5 baje report bhejna yaad dilana" -> productivity
     "note kar lo: router restart karna" -> productivity
     "mere pending tasks dikhao" -> productivity
+    "save this code in abc.py" -> coding
+    "save this code in workspace folder" -> coding
 
     "disk check karo aur python files dikhao" -> system, then file, then finish
 
@@ -65,7 +69,12 @@ def supervisor_node(state:AgentState):
 ''')
 
     #   Supervisor se pucha ki konsa agent use krna hai...
-    question = ("user", "Which agent next? If everything is done, say finish. One word only.")
+    if steps == 0:
+        text = "Which agent should handle the latest user message? One word only. Do not say finish."
+    else:
+        text = "Which agent next? If everything is done, say finish. One word only."
+
+    question = ("user", text)
     reply = llm.invoke([prompt] + chat[-5:] + [question]).content
 
     #   Agent ka naaam...
@@ -80,6 +89,10 @@ def supervisor_node(state:AgentState):
 
     if name == "finish" and steps == 0:   
         name = "communication"
+
+    if steps > 0 and name == state.get("next_agent"):   # same agent dobara nahi
+        name = "finish"
+        
 
     print("Route:", name)
     return {"next_agent": name, "steps": steps + 1}
