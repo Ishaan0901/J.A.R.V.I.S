@@ -78,6 +78,9 @@ def supervisor_node(state:AgentState):
         else :
             name = "communication"
 
+    if name == "finish" and steps == 0:   
+        name = "communication"
+
     print("Route:", name)
     return {"next_agent": name, "steps": steps + 1}
 
