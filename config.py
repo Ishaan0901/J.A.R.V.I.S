@@ -17,3 +17,8 @@ DB_PATH = BASE_DIR/"jarvis.db"
 CODE_TIMEOUT = 10
 
 APPROVED_FOLDERS= [DOCS_DIR, CODE_DIR, OUTPUT_DIR]
+
+MULTI_TASK_RULE = """
+The message may have several tasks. Do ONLY your part. Say nothing about the other parts, other agents handle them.Don't repeat anything already answered above. Never say you cannot do the other parts.
+Example: asked "ram kitni hai aur python files kitni hai", the file part answer is only "Workspace me 3 .py files hain."
+"""

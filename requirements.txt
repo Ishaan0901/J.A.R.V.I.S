@@ -1,7 +1,6 @@
 langgraph
 langchain
 langchain-groq
-streamlit
 ddgs
 requests
 beautifulsoup4
@@ -10,3 +9,7 @@ psutil
 pydantic
 python-dotenv
 pytest
+
+fastapi
+uvicorn
+edge-tts
